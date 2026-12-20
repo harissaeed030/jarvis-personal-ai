@@ -30,8 +30,10 @@ This roadmap starts from the existing Cloudflare Worker assistant in this reposi
 
 ## Phase 3 — NEXUS ISP read-only copilot
 
-- [ ] Inspect the private NEXUS ISP repository and deployed API before defining connector routes.
-- [ ] Document the ISP API authentication, authorization, and data contracts.
+- [x] Inspect the private NEXUS ISP repository and deployed API configuration before defining connector routes.
+- [x] Document the observed authentication model, permission map, candidate read-only routes, and integration blockers in [the connector contract](nexus-isp-connector-contract.md).
+- [ ] Verify exact endpoint response schemas and current staging availability with authenticated, read-only tests.
+- [ ] Add a revocable owner-authorized integration credential flow in the ISP system; no supported machine-to-machine flow is currently confirmed.
 - [ ] Establish a dedicated least-privilege service identity.
 - [ ] Implement read-only dashboard summary, alert, subscriber summary, invoice status, and device status tools only where supported by the actual ISP API.
 - [ ] Verify customer-level access boundaries and redact unnecessary personal information.
