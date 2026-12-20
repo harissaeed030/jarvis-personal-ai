@@ -17,7 +17,7 @@ These are documented/source-backed features. They do not establish that every fe
 
 ## Important deployment and architecture boundaries
 
-- The repository's current product identity and UI are still branded JARVIS in the reviewed source. NEXUS AI branding should be treated as a deliberate product migration, not assumed complete.
+- The browser UI, document title, PWA metadata, and user-facing assistant labels have been migrated to NEXUS AI on this branch. Internal Worker service names, environment variables, cookie names, D1 table names, and the deployed hostname still use legacy JARVIS identifiers for compatibility; a deployment/secret/schema migration has not been performed.
 - The application is currently single-owner/password-login, not a multi-user identity platform. Do not expose its session, memory, chat, or owner controls through the ISP customer portal.
 - The official Stanford OpenJarvis Python runtime is prepared as an optional sidecar, but the repository documentation says its external host and upstream credentials are not yet configured. Workers AI remains the documented fallback.
 - The NEXUS ISP API is a separate service with organization-scoped JWT authorization. No dedicated revocable, narrow-scope machine credential for NEXUS AI has been verified.
@@ -57,10 +57,10 @@ These are documented/source-backed features. They do not establish that every fe
 - Start with dashboard summary and carefully minimized billing/customer aggregates; expose individual customer details only when the owner asks and has the relevant scope.
 
 ### Gate D — Product migration
-- Rename JARVIS surfaces to NEXUS AI consistently only after product decision and regression review: UI, document title, manifest, icons, Worker metadata, docs, and deployment naming.
+- Complete branding regression review for icons, screenshots, docs, and deployment metadata. Keep internal secret/cookie/table identifiers unchanged until a migration plan includes compatibility, rollback, and secret rotation.
 - Keep owner AI completely inaccessible from customer portal routes and customer credentials.
 - Add clear connection status, data freshness, source attribution, and disconnect/revoke controls.
 
 ## Current CI snapshot
 
-At audit time, PR validation run `50637591107` was still in progress. Syntax and memory-semantic steps had completed successfully; the OpenJarvis sidecar build was still running and live Worker smoke tests were pending. Do not mark CI green until the run reports a successful conclusion.
+At the prior audit snapshot, PR validation run `50637591107` was still in progress. A new workflow run for the branding commits must complete before treating the UI migration as validated. Do not mark CI green until the latest branch commit has a successful run.
