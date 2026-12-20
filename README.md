@@ -1,14 +1,14 @@
-# JARVIS — Personal AI Assistant
+# NEXUS AI — Private Personal AI Assistant
 
-A mobile-first personal AI web app, kept completely separate from NEXUS ISP Management.
+A mobile-first, single-owner personal AI assistant for personal tasks and (after secure connector approval) NEXUS ISP operations. It remains completely separate from the ISP customer portal.
 
 > **OpenJarvis integration status:** This repository currently contains a lightweight browser assistant using Cloudflare Workers AI. It is not yet running the full Stanford OpenJarvis framework. Stanford OpenJarvis is a Python-based local-first framework (Python 3.11+, `uv`, and Ollama/model runtime); Cloudflare Workers cannot directly host that Python/Ollama runtime. A separate Linux host or supported container runtime is required for full framework integration.
 
 ## Live deployment
 
-- App: https://jarvis-personal-ai.harissaeed030.workers.dev
+- Existing Worker URL (legacy service name; retained during branding migration): https://jarvis-personal-ai.harissaeed030.workers.dev
 - Health endpoint: https://jarvis-personal-ai.harissaeed030.workers.dev/api/health
-- Cloudflare Worker: `jarvis-personal-ai`
+- Existing Cloudflare Worker service: `jarvis-personal-ai` (do not rename until a planned deployment migration).
 
 ## Current foundation
 
@@ -17,7 +17,7 @@ A mobile-first personal AI web app, kept completely separate from NEXUS ISP Mana
 - Native Cloudflare Workers AI binding; no Gemini key is needed.
 - Model: `@cf/meta/llama-4-scout-17b-16e-instruct`.
 - Password-protected chat API is implemented with an HttpOnly, Secure, SameSite session cookie.
-- The password is designed to live only in a Cloudflare Worker secret named `JARVIS_PASSWORD`, never in GitHub or browser code.
+- The current deployment still reads its password from the legacy Cloudflare Worker secret named `JARVIS_PASSWORD`, never in GitHub or browser code.
 - **Authentication secret configured:** Cloudflare currently has the `JARVIS_PASSWORD` secret attached to the Worker. Never put its value in this repository, browser code, or chat.
 - Authenticated chat history is stored in the D1 `conversations` table; `/api/history` reads it and `DELETE /api/history` clears it.
 - Login attempts are rate-limited per hashed client IP using D1: after 10 attempts in a 15-minute window, sign-in is temporarily blocked. Records older than 24 hours are cleaned up during login checks.
@@ -171,3 +171,11 @@ General web search beyond Wikipedia remains future work. PDF and DOCX text extra
 ## OpenJarvis model configuration
 - Wrangler, the pinned OpenJarvis Docker runtime, and the Render Blueprint use `gemini-2.5-flash`.
 - The production Worker remains on its existing dashboard model setting until a reviewed Worker deployment applies the Wrangler configuration. The OpenJarvis bridge is not active until its HTTPS service URL and API key are configured; Workers AI remains the fallback.
+
+
+## NEXUS AI branding migration (in progress)
+
+- The browser document title, visible app identity, sign-in copy, chat placeholder, assistant status text, PWA name, and PWA short name now use NEXUS AI.
+- The embedded Worker service, API health label, cookie name, D1 table names, environment variable names, and deployed Worker hostname retain legacy JARVIS identifiers for backward compatibility. These are internal deployment identifiers, not the displayed product name.
+- The Worker cache key was versioned to refresh the public app shell after the branding change. API routes remain excluded from service-worker caching.
+- The legacy service URL remains in place until a separately reviewed Cloudflare deployment/domain migration is completed.
